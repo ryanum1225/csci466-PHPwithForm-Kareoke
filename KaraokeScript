@@ -1,0 +1,56 @@
+CREATE TABLE User (
+    User_ID INT PRIMARY KEY,
+    Name VARCHAR(50)
+);
+
+CREATE TABLE Contributor (
+    Contributor_ID INT PRIMARY KEY,
+    Name VARCHAR(100),
+    Type VARCHAR(10)
+);
+
+CREATE TABLE Song (
+    Song_ID INT PRIMARY KEY,
+    Title VARCHAR(100),
+    Year INT
+);
+
+CREATE TABLE Song_Contribution (
+    Song_ID INT,
+    Contributor_ID INT,
+    Role VARCHAR(50),
+    PRIMARY KEY (Song_ID, Contributor_ID),
+    FOREIGN KEY (Song_ID) REFERENCES Song(Song_ID),
+    FOREIGN KEY (Contributor_ID) REFERENCES Contributor(Contributor_ID)
+);
+
+CREATE TABLE Song_File (
+    File_ID INT PRIMARY KEY,
+    File_Path VARCHAR(255)
+);
+
+CREATE TABLE Song_Version (
+    Version_ID INT PRIMARY KEY,
+    Song_ID INT,
+    File_ID INT,
+    Label VARCHAR(50),
+    FOREIGN KEY (Song_ID) REFERENCES Song(Song_ID),
+    FOREIGN KEY (File_ID) REFERENCES Song_File(File_ID)
+);
+
+CREATE TABLE Queue (
+    Queue_ID INT PRIMARY KEY,
+    Queue_Type VARCHAR(10)
+);
+
+CREATE TABLE Sign_Up_List (
+    Entry_ID INT PRIMARY KEY,
+    Queue_ID INT,
+    User_ID INT,
+    Version_ID INT,
+    Timestamp DATETIME,
+    Amount_Paid DECIMAL(6,2),
+    FOREIGN KEY (Queue_ID) REFERENCES Queue(Queue_ID),
+    FOREIGN KEY (User_ID) REFERENCES User(User_ID),
+    FOREIGN KEY (Version_ID) REFERENCES Song_Version(Version_ID)
+);
