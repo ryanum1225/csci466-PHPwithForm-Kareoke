@@ -1,1 +1,30 @@
+https://docs.google.com/document/d/1W9rcb_P1rKJG-KO8AOrzTcjC_0QvhI5hkYq4GeO-Brk/edit?usp=sharing
+
+STEP 3 — Relational Schema 
+
+User( User ID, Name)
+
+Contributor( Contributor ID , Name, Type)
+
+Song( Song ID, Title, Year, Genre)
+
+Song Contribution( Song ID, Contributor ID, Role)
+    Song ID → Song(Song ID)
+    Contributor ID → Contributor(Contributor ID)
+
+Song File( File ID , File Path)
+
+Song Version( Version ID , Song ID, File ID, Label)
+    Song ID → Song(Song ID)
+    File ID → Song File(File ID)
+
+Queue( Queue ID, Queue Type)
+
+Sign Up List( Entry ID, Queue ID, User ID, Version ID, Timestamp, Amount Paid)
+    Queue ID → Queue(Queue ID)
+    User ID → User(User ID)
+    Version ID → Song Version(Version ID)
+
+
+
 
