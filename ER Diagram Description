@@ -3,42 +3,44 @@ https://docs.google.com/document/d/1iUGX4mDTr-Q7xYdk1AeoXd8DoTE4QA2dk-9PF5PrOXk/
 ER Diagram Description
 
 User - User/Singer 
-User ID	Primary Key
-Name		Display name
+User ID	          Primary Key
+Name		          Display name
 
 Contributor - Person/Band credited in song
 Contributor ID		Primary Key
-Name			Name of contributor
-Type			Contributor Type (Person or band)
+Name			        Name of contributor
+Type			        Contributor Type (Person or band)
 
 Song - Song to be sung
-Song ID		Primary Key
-Title			Song Title
-Year			Release year of Song
+Song ID		        Primary Key
+Title			        Song Title
+Year			        Release year of Song
+Genre             Song Genre (Rock, Pop, Indie, etc.)
+
 
 Song Contribution - Link song and contributors
-Song ID		Primary Key (Foreign Key-> Song)
+Song ID		        Primary Key (Foreign Key-> Song)
 Contributor ID		Primary Key (Foreign Key -> Contributor)
-Role			Role in song (Writer, guitarist, etc.)
+Role			        Role in song (Writer, guitarist, etc.)
 
 Song File - Song File to be used
-File ID			Primary Key
-File Path		Path to file
+File ID			      Primary Key
+File Path		      Path to file
 
 Song Version - Specific version of the song to be sung
-Version ID		Primary Key
-Song ID		Foreign Key -> Song
-File ID			Foreign Key -> Song File
-Label			Description of Version (Acoustic, Duet, etc.)
+Version ID		    Primary Key
+Song ID		        Foreign Key -> Song
+File ID			      Foreign Key -> Song File
+Label			        Description of Version (Acoustic, Duet, etc.)
 
 Queue - Queue Type
-Queue ID		Primary Key
-Queue Type		Regular or Paid
+Queue ID		      Primary Key
+Queue Type		    Regular or Paid
 
 Sign Up List - User’s spot in queue 
-Entry ID		Primary Key
-Queue ID		Foreign Key -> Queue
-User ID		Foreign Key -> User
-Version ID		Foreign Key -> Song Version
-Timestamp		Time signed up
-Amount Paid		Priority for amount paid
+Entry ID		      Primary Key
+Queue ID		      Foreign Key -> Queue
+User ID		        Foreign Key -> User
+Version ID		    Foreign Key -> Song Version
+Timestamp		      Time signed up
+Amount Paid		    Priority for amount paid
