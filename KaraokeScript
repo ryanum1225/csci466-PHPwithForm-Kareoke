@@ -12,7 +12,8 @@ CREATE TABLE Contributor (
 CREATE TABLE Song (
     Song_ID INT PRIMARY KEY,
     Title VARCHAR(100),
-    Year INT
+    Year INT,
+    Genre VARCHAR(50)
 );
 
 CREATE TABLE Song_Contribution (
