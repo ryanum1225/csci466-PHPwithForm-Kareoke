@@ -163,3 +163,52 @@ INSERT INTO Sign_Up_List (Entry_ID, Queue_ID, User_ID, Version_ID, Timestamp, Am
 (8, 2, 8, 5, NOW(), 10.00),
 (9, 2, 9, 16, NOW(), 6.50),
 (10, 2, 10, 25, NOW(), 12.00);
+
+--------------------------
+SONG CONTRIBUTION INSERTS
+--------------------------
+
+INSERT INTO Song_Contribution VALUES (1, 1, 'Artist');      -- In A Good Way (Faye Webster)
+INSERT INTO Song_Contribution VALUES (2, 1, 'Artist');      -- Kingston (Faye Webster)
+
+INSERT INTO Song_Contribution VALUES (3, 2, 'Artist');      -- Bags (Clairo)
+INSERT INTO Song_Contribution VALUES (4, 2, 'Artist');      -- Sofia (Clairo)
+
+INSERT INTO Song_Contribution VALUES (5, 3, 'Band');        -- Bohemian Rhapsody (Queen)
+INSERT INTO Song_Contribution VALUES (6, 3, 'Band');        -- Don't Stop Me Now (Queen)
+
+INSERT INTO Song_Contribution VALUES (7, 4, 'Band');        -- Every Breath You Take (The Police)
+INSERT INTO Song_Contribution VALUES (8, 4, 'Band');        -- Roxanne (The Police)
+
+INSERT INTO Song_Contribution VALUES (9, 5, 'Band');        -- This Charming Man (The Smiths)
+INSERT INTO Song_Contribution VALUES (10, 5, 'Band');       -- There Is A Light That Never Goes Out (The Smiths)
+
+INSERT INTO Song_Contribution VALUES (11, 6, 'Band');       -- Hey Jude (The Beatles)
+INSERT INTO Song_Contribution VALUES (12, 6, 'Band');       -- Come Together (The Beatles)
+
+INSERT INTO Song_Contribution VALUES (13, 7, 'Band');       -- Reptilia (The Strokes)
+INSERT INTO Song_Contribution VALUES (14, 7, 'Band');       -- Last Nite (The Strokes)
+
+INSERT INTO Song_Contribution VALUES (15, 8, 'Band');       -- Do I Wanna Know (Arctic Monkeys)
+INSERT INTO Song_Contribution VALUES (16, 8, 'Band');       -- R U Mine (Arctic Monkeys)
+
+INSERT INTO Song_Contribution VALUES (17, 9, 'Band');       -- What Once Was (Her's)
+INSERT INTO Song_Contribution VALUES (18, 9, 'Band');       -- Low Beam (Her's)
+
+INSERT INTO Song_Contribution VALUES (19, 10, 'Band');      -- Kids (MGMT)
+INSERT INTO Song_Contribution VALUES (20, 10, 'Band');      -- Electric Feel (MGMT)
+
+INSERT INTO Song_Contribution VALUES (21, 11, 'Band');      -- Change (In The House of Flies) – Deftones
+INSERT INTO Song_Contribution VALUES (22, 11, 'Band');      -- Sextape – Deftones
+
+INSERT INTO Song_Contribution VALUES (23, 12, 'Band');      -- Cariño – The Marías
+INSERT INTO Song_Contribution VALUES (24, 12, 'Band');      -- Hush – The Marías
+
+INSERT INTO Song_Contribution VALUES (25, 13, 'Band');      -- Creep (Radiohead)
+INSERT INTO Song_Contribution VALUES (26, 13, 'Band');      -- Karma Police (Radiohead)
+
+INSERT INTO Song_Contribution VALUES (27, 14, 'Band');      -- All The Small Things – Blink-182
+INSERT INTO Song_Contribution VALUES (28, 14, 'Band');      -- I Miss You – Blink-182
+
+INSERT INTO Song_Contribution VALUES (29, 15, 'Artist');    -- Glimpse of Us – Joji
+INSERT INTO Song_Contribution VALUES (30, 15, 'Artist');    -- Slow Dancing in the Dark – Joji
