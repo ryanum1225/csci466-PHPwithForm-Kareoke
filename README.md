@@ -1,3 +1,3 @@
 # CSCI 466 Group Project - Kareoke Management System
 
-All information on songwriting and producer contributions come from Genius.com
+All information on songwriting and producer contributions comes from either Genius.com or Apple Music.
