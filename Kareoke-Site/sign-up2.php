@@ -1,5 +1,6 @@
 <?php
     include('Shared/header.php');
+    session_start();
     $pdo = require 'connect.php';
 
 ?>
@@ -12,12 +13,12 @@
     <nav class="navbar navbar-default">
         <div class="container-fluid">
             <div class="navbar-header">
-                <a class="navbar-brand" href="#">Kareoke Website</a>
+                <a class="navbar-brand" href="#">Karaoke Website</a>
             </div>
             <ul class="nav navbar-nav">
                 <li><a href="index.php">Home</a></li>
                 <li class="active"><a href="sign-up1.php">Sign Up</a></li>
-                <li><a href="dj-zone.php">DJ Zone</a></li>
+                <li><a href="dj-zone.php?prior_order_by=<?php echo $_SESSION['prior-sort'];  ?>">DJ Zone</a></li>
             </ul>
         </div>
     </nav>
@@ -60,7 +61,7 @@
                         '<input type="hidden" id="song-code" name="song-code" value="' . $_GET['song-code'] . '">';
 
                         echo '<h4>Select a song version:</h4>';
-                        echo '<div class="d-flex flex-row justify-content-center">';
+                        echo '<div class="row">';
 
                         foreach ($all_versions as $row)
                         {
@@ -89,9 +90,10 @@
 
                         echo '<h4>Choose a queue:</h4>';
 
-                        echo '<div class="d-flex flex-row justify-content-center">';
+                        echo '<div class="row">';
+                            echo '<div class="col-sm-6">';
 
-                            echo '<div class="p-card p-3">';
+                            echo '<div class="p-card">';
                                 echo '<div class="p-card-header">Regular Queue</div>';
 
                                 echo '<div class="p-card-body">';
@@ -102,7 +104,10 @@
 
                             echo '</div>';
 
-                            echo '<div class="p-card p-3">';
+                            echo '</div>';
+
+                            echo '<div class="col-sm-6">';
+                            echo '<div class="p-card">';
                                 echo '<div class="p-card-header">Paid Queue</div>';
 
                                 echo '<div class="p-card-body">';
@@ -110,11 +115,14 @@
                                     echo '<label for="paid-queue">Select</label><br>';
                                     echo '<input type="radio" id="paid-queue" name="queue-select" value="paid">';
 
-                                    echo '<label for="amount-paid">Money Label goes here idk</label>';
+                                    echo '<br><br>';
+
+                                    echo '<label for="amount-paid">Amount paid</label>';
                                     echo '<input type="text" id="amount-paid" class="form-control" aria-label="Amount (to the nearest dollar)" name="amount-paid">';
 
                                 echo '</div>';
 
+                            echo '</div>';
                             echo '</div>';
 
                         echo '</div>';

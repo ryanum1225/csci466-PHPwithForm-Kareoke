@@ -1,4 +1,3 @@
-
 --------------------------
 -- QUEUES (2 rows)
 --------------------------
@@ -39,7 +38,67 @@ INSERT INTO Contributor (Contributor_ID, Name, Type) VALUES
 (12, 'The Marías', 'Band'),
 (13, 'Radiohead', 'Band'),
 (14, 'Blink-182', 'Band'),
-(15, 'Joji', 'Person');
+(15, 'Joji', 'Person'),
+
+-- Every Contributor under this line has either writing credits or production credits on the songs in this database --
+
+(16, 'Drew Vandenberg', 'Person'),
+(17, 'Matt Martin', 'Person'),
+(18, 'Rostam', 'Person'),
+(19, 'Freddie Mercury', 'Person'),
+(20, 'Roy Thomas Baker', 'Person'),
+(21, 'Brian May', 'Person'),
+(22, 'Sting', 'Person'),
+(23, 'Hugh Padgham', 'Person'),
+(24, 'Morrissey', 'Person'),
+(25, 'Johnny Mar', 'Person'),
+(26, 'John Porter', 'Person'),
+(27, 'Paul McCartney', 'Person'),
+(28, 'John Lennon', 'Person'),
+(29, 'George Martin', 'Person'),
+(30, 'Julian Casablancas', 'Person'),
+(31, 'Gordon Raphael', 'Person'),
+(32, 'Alex Turner', 'Person'),
+(33, 'Jamie Cook', 'Person'),
+(34, 'Matt Helders', 'Person'),
+(35, 'Nick O''Malley', 'Person'),
+(36, 'Ross Orton', 'Person'),
+(37, 'James Ford', 'Person'),
+(38, 'Audun Laading', 'Person'),
+(39, 'Stephen Fitzpatrick', 'Person'),
+(40, 'Saam Jafarzadeh', 'Person'),
+(41, 'Ben Goldwasser', 'Person'),
+(42, 'Andrew VanWyngarden', 'Person'),
+(43, 'Dave Fridmann', 'Person'),
+(44, 'Frank Delgado', 'Person'),
+(45, 'Abe Cunningham', 'Person'),
+(46, 'Chi Cheng', 'Person'),
+(47, 'Stephen Carpenter', 'Person'),
+(48, 'Chino Moreno', 'Person'),
+(49, 'Terry Date', 'Person'),
+(50, 'Sergio Vega', 'Person'),
+(51, 'Nick Raskulinecz', 'Person'),
+(52, 'María Zardoya', 'Person'),
+(53, 'Josh Conway', 'Person'),
+(54, 'Thom Yorke', 'Person'),
+(55, 'Jonny Greenwood', 'Person'),
+(56, 'Ed O''Brien', 'Person'),
+(57, 'Colin Greenwood', 'Person'),
+(58, 'Philip Selway', 'Person'),
+(59, 'Albert Hammond', 'Person'),
+(60, 'Mike Hazlewood', 'Person'),
+(61, 'Chris Hufford', 'Person'),
+(62, 'Nigel Godrich', 'Person'),
+(63, 'Travis Barker', 'Person'),
+(64, 'Tom DeLonge', 'Person'),
+(65, 'Mark Hoppus', 'Person'),
+(66, 'Jerry Finn', 'Person'),
+(67, 'Riley McDonough', 'Person'),
+(68, 'Connor McDonough', 'Person'),
+(69, 'Idarose', 'Person'),
+(70, 'Joel Castillo', 'Person'),
+(71, 'Patrick Wimberly', 'Person');
+
 
 --------------------------
 -- SONGS (30 songs across these artists)
@@ -50,7 +109,7 @@ INSERT INTO Song (Song_ID, Title, Year, Genre) VALUES
 (3, 'Bags', 2019, 'Indie'),
 (4, 'Sofia', 2019, 'Indie Pop'),
 (5, 'Bohemian Rhapsody', 1975, 'Rock'),
-(6, 'Don\'t Stop Me Now', 1978, 'Rock'),
+(6, 'Don''t Stop Me Now', 1978, 'Rock'),
 (7, 'Every Breath You Take', 1983, 'Rock'),
 (8, 'Roxanne', 1978, 'Rock'),
 (9, 'This Charming Man', 1983, 'Indie Rock'),
@@ -109,7 +168,16 @@ INSERT INTO Song_File (File_ID, File_Path) VALUES
 (27, 'files/27.mp4'),
 (28, 'files/28.mp4'),
 (29, 'files/29.mp4'),
-(30, 'files/30.mp4');
+(30, 'files/30.mp4'),
+(31, 'files/31.mp4'),
+(32, 'files/32.mp4'),
+(33, 'files/33.mp4'),
+(34, 'files/34.mp4'),
+(35, 'files/35.mp4'),
+(36, 'files/36.mp4'),
+(37, 'files/37.mp4'),
+(38, 'files/38.mp4'),
+(39, 'files/39.mp4');
 
 --------------------------
 -- SONG VERSIONS (1 version each)
@@ -144,7 +212,16 @@ INSERT INTO Song_Version (Version_ID, Song_ID, File_ID, Label) VALUES
 (27, 27, 27, 'Original'),
 (28, 28, 28, 'Original'),
 (29, 29, 29, 'Original'),
-(30, 30, 30, 'Original');
+(30, 30, 30, 'Original'),
+(31, 6, 31, '(Revisited)'),                     -- Don't Stop Me Now (revisited)
+(32, 11, 32, 'LOVE Version'),                   -- Hey Jude (LOVE Version)
+(33, 23, 33, 'English Translation'),            -- Cariño (English Translation)
+(34, 24, 34, 'Still Woozy Remix'),              -- Hush (Still Woozy Remix)
+(35, 25, 35, 'The Social Network Version'),     -- Creep (The Social Network Version)
+(36, 29, 36, 'Türkçe Çeviri'),                  -- Glimpse of Us (Türkçe Çeviri)
+(37, 29, 37, 'Traducción al Español'),          -- Glimpse of Us (Traducción al Español)
+(38, 30, 38, 'Türkçe Çeviri'),                  -- Slow Dancing in the Dark (Türkçe Çeviri)
+(39, 30, 39, 'Traducción al Español');          -- Slow Dancing in the Dark (Traducción al Español)
 
 --------------------------
 -- SIGN UP LIST (10 entries)
@@ -168,47 +245,177 @@ INSERT INTO Sign_Up_List (Entry_ID, Queue_ID, User_ID, Version_ID, Timestamp, Am
 SONG CONTRIBUTION INSERTS
 --------------------------
 
-INSERT INTO Song_Contribution VALUES (1, 1, 'Artist');      -- In A Good Way (Faye Webster)
-INSERT INTO Song_Contribution VALUES (2, 1, 'Artist');      -- Kingston (Faye Webster)
+INSERT INTO Song_Contribution VALUES (1, 1, 'Artist');      -- In A Good Way (Artist=Faye Webster)
+INSERT INTO Song_Contribution VALUES (1, 1, 'Songwriter');  -- In A Good Way (Songwriter=Faye Webster)
+INSERT INTO Song_Contribution VALUES (1, 16, 'Producer');   -- In A Good Way (Producer=Drew Vandenberg)
 
-INSERT INTO Song_Contribution VALUES (3, 2, 'Artist');      -- Bags (Clairo)
-INSERT INTO Song_Contribution VALUES (4, 2, 'Artist');      -- Sofia (Clairo)
+INSERT INTO Song_Contribution VALUES (2, 1, 'Artist');      -- Kingston (Artist=Faye Webster)
+INSERT INTO Song_Contribution VALUES (2, 1, 'Songwriter');  -- Kingston (Songwriter=Faye Webster)
+INSERT INTO Song_Contribution VALUES (2, 17, 'Producer');   -- Kingston (Producer=Matt Martin)
 
-INSERT INTO Song_Contribution VALUES (5, 3, 'Band');        -- Bohemian Rhapsody (Queen)
-INSERT INTO Song_Contribution VALUES (6, 3, 'Band');        -- Don't Stop Me Now (Queen)
+INSERT INTO Song_Contribution VALUES (3, 2, 'Artist');      -- Bags (Artist=Clairo)
+INSERT INTO Song_Contribution VALUES (3, 2, 'Songwriter');  -- Bags (Songwriter=Clairo)
+INSERT INTO Song_Contribution VALUES (3, 2, 'Producer');    -- Bags (Producer=Clairo)
+INSERT INTO Song_Contribution VALUES (3, 18, 'Producer');   -- Bags (Producer=Rostam)
 
-INSERT INTO Song_Contribution VALUES (7, 4, 'Band');        -- Every Breath You Take (The Police)
-INSERT INTO Song_Contribution VALUES (8, 4, 'Band');        -- Roxanne (The Police)
+INSERT INTO Song_Contribution VALUES (4, 2, 'Artist');      -- Sofia (Artist=Clairo)
+INSERT INTO Song_Contribution VALUES (4, 2, 'Songwriter');  -- Sofia (Songwriter=Clario)
+INSERT INTO Song_Contribution VALUES (4, 18, 'Songwriter'); -- Sofia (Songwriter=Rostam)
+INSERT INTO Song_Contribution VALUES (4, 18, 'Producer')    -- Sofia (Producer=Rostam)
 
-INSERT INTO Song_Contribution VALUES (9, 5, 'Band');        -- This Charming Man (The Smiths)
-INSERT INTO Song_Contribution VALUES (10, 5, 'Band');       -- There Is A Light That Never Goes Out (The Smiths)
+INSERT INTO Song_Contribution VALUES (5, 3, 'Band');        -- Bohemian Rhapsody (Band=Queen)
+INSERT INTO Song_Contribution VALUES (5, 19, 'Songwriter'); -- Bohemian Rhapsody (Songwriter=Freddie Mercury)
+INSERT INTO Song_Contribution VALUES (5, 20, 'Producer');   -- Bohemian Rhapsody (Producer=Roy Thomas Baker)
+INSERT INTO Song_Contribution VALUES (5, 3, 'Producer');    -- Bohemian Rhapsody (Producer=Queen)
 
-INSERT INTO Song_Contribution VALUES (11, 6, 'Band');       -- Hey Jude (The Beatles)
+INSERT INTO Song_Contribution VALUES (6, 3, 'Band');        -- Don't Stop Me Now (Band=Queen)
+INSERT INTO Song_Contribution VALUES (6, 19, 'Songwriter'); -- Don't Stop Me Now (Songwriter=Freddie Mercury)
+INSERT INTO Song_Contribution VALUES (6, 21, 'Songwriter'); -- Don't Stop Me Now (Songwriter=Brian May)
+INSERT INTO Song_Contribution VALUES (6, 20, 'Producer');   -- Don't Stop Me Now (Producer=Roy Thomas Baker)
+INSERT INTO Song_Contribution VALUES (6, 3, 'Producer');    -- Don't Stop Me Now (Producer=Queen)
+
+INSERT INTO Song_Contribution VALUES (7, 4, 'Band');        -- Every Breath You Take (Band=The Police)
+INSERT INTO Song_Contribution VALUES (7, 22, 'Songwriter'); -- Every Breath You Take (Songwriter=Sting)
+INSERT INTO Song_Contribution VALUES (7, 4, 'Producer');    -- Every Breath You Take (Producer=The Police)
+INSERT INTO Song_Contribution VALUES (7, 23, 'Producer');   -- Every Breath You Take (Producer=Hugh Padgham)
+
+INSERT INTO Song_Contribution VALUES (8, 4, 'Band');        -- Roxanne (Band=The Police)
+INSERT INTO Song_Contribution VALUES (8, 22, 'Songwriter'); -- Roxanne (Songwriter=Sting)
+INSERT INTO Song_Contribution VALUES (8, 4, 'Producer');    -- Roxanne (Producer=The Police)
+
+INSERT INTO Song_Contribution VALUES (9, 5, 'Band');        -- This Charming Man (Band=The Smiths)
+INSERT INTO Song_Contribution VALUES (9, 24, 'Songwriter'); -- This Charming Man (Songwriter=Morrissey)
+INSERT INTO Song_Contribution VALUES (9, 25, 'Songwriter'); -- This Charming Man (Songwriter=Johnny Mar)
+INSERT INTO Song_Contribution VALUES (9, 26, 'Producer');   -- This Charming Man (Producer=John Porter)
+
+INSERT INTO Song_Contribution VALUES (10, 5, 'Band');       -- There Is A Light That Never Goes Out (Band=The Smiths)
+INSERT INTO Song_Contribution VALUES (10, 24, 'Songwriter');-- There Is A Light That Never Goes Out (Songwriter=Morrissey) 
+INSERT INTO Song_Contribution VALUES (10, 25, 'Songwriter');-- There Is A Light That Never Goes Out (Songwriter=Johnny Mar)
+INSERT INTO Song_Contribution VALUES (10, 24, 'Producer');  -- There Is A Light That Never Goes Out (Producer=Morrissey)
+INSERT INTO Song_Contribution VALUES (10, 25, 'Producer');  -- There Is A Light That Never Goes Out (Producer=Johnny Mar)
+
+INSERT INTO Song_Contribution VALUES (11, 6, 'Band');       -- Hey Jude (Band=The Beatles)
+INSERT INTO Song_Contribution VALUES (11, 27, 'Songwriter');-- Hey Jude (Songwriter=Paul McCartney)
+INSERT INTO Song_Contribution VALUES (11, 28, 'Songwriter');-- Hey Jude (Songwriter=John Lennon)
+INSERT INTO Song_Contribution VALUES (11, 29, 'Producer');  -- Hey Jude (Producer=George Martin)
+
 INSERT INTO Song_Contribution VALUES (12, 6, 'Band');       -- Come Together (The Beatles)
+INSERT INTO Song_Contribution VALUES (12, 27, 'Songwriter');-- Come Together (Songwriter=Paul McCartney)
+INSERT INTO Song_Contribution VALUES (12, 28, 'Songwriter');-- Come Together (Songwriter=John Lennon)
+INSERT INTO Song_Contribution VALUES (12, 29, 'Producer');  -- Come Together (Producer=George Martin)
 
-INSERT INTO Song_Contribution VALUES (13, 7, 'Band');       -- Reptilia (The Strokes)
-INSERT INTO Song_Contribution VALUES (14, 7, 'Band');       -- Last Nite (The Strokes)
+INSERT INTO Song_Contribution VALUES (13, 7, 'Band');       -- Reptilia (Band=The Strokes)
+INSERT INTO Song_Contribution VALUES (13, 30, 'Songwriter');-- Reptilia (Songwriter=Julian Casablancas)
+INSERT INTO Song_Contribution VALUES (13, 31, 'Producer');  -- Reptilia (Producer=Gordon Raphael)
 
-INSERT INTO Song_Contribution VALUES (15, 8, 'Band');       -- Do I Wanna Know (Arctic Monkeys)
-INSERT INTO Song_Contribution VALUES (16, 8, 'Band');       -- R U Mine (Arctic Monkeys)
+INSERT INTO Song_Contribution VALUES (14, 7, 'Band');       -- Last Nite (Band=The Strokes)
+INSERT INTO Song_Contribution VALUES (14, 30, 'Songwriter');-- Last Nite (Songwriter=Julian Casablancas)
+INSERT INTO Song_Contribution VALUES (14, 31, 'Producer');  -- Last Nite (Producer=Gordon Raphael)
 
-INSERT INTO Song_Contribution VALUES (17, 9, 'Band');       -- What Once Was (Her's)
-INSERT INTO Song_Contribution VALUES (18, 9, 'Band');       -- Low Beam (Her's)
+INSERT INTO Song_Contribution VALUES (15, 8, 'Band');       -- Do I Wanna Know (Band=Arctic Monkeys)
+INSERT INTO Song_Contribution VALUES (15, 32, 'Songwriter');-- Do I Wanna Know (Songwriter=Alex Turner)
+INSERT INTO Song_Contribution VALUES (15, 33, 'Songwriter');-- Do I Wanna Know (Songwriter=Jamie Cook)
+INSERT INTO Song_Contribution VALUES (15, 34, 'Songwriter');-- Do I Wanna Know (Songwriter=Matt Helders)
+INSERT INTO Song_Contribution VALUES (15, 35, 'Songwriter');-- Do I Wanna Know (Songwriter=Nick O'Malley)
+INSERT INTO Song_Contribution VALUES (15, 36, 'Producer');  -- Do I Wanna Know (Producer=Ross Orton)
+INSERT INTO Song_Contribution VALUES (15, 37, 'Producer');  -- Do I Wanna Know (Producer=James Ford)
 
-INSERT INTO Song_Contribution VALUES (19, 10, 'Band');      -- Kids (MGMT)
-INSERT INTO Song_Contribution VALUES (20, 10, 'Band');      -- Electric Feel (MGMT)
+INSERT INTO Song_Contribution VALUES (16, 8, 'Band');       -- R U Mine (Band=Arctic Monkeys)
+INSERT INTO Song_Contribution VALUES (16, 35, 'Songwriter');-- R U Mine (Songwriter=Nick O'Malley)
+INSERT INTO Song_Contribution VALUES (16, 32, 'Songwriter');-- R U Mine (Songwriter=Alex Turner)
+INSERT INTO Song_Contribution VALUES (16, 33, 'Songwriter');-- R U Mine (Songwriter=Jamie Cook)
+INSERT INTO Song_Contribution VALUES (16, 34, 'Songwriter');-- R U Mine (Songwriter=Matt Helders)
+INSERT INTO Song_Contribution VALUES (16, 36, 'Producer');  -- R U Mine (Producer=Ross Orton)
 
-INSERT INTO Song_Contribution VALUES (21, 11, 'Band');      -- Change (In The House of Flies) – Deftones
-INSERT INTO Song_Contribution VALUES (22, 11, 'Band');      -- Sextape – Deftones
+INSERT INTO Song_Contribution VALUES (17, 9, 'Band');       -- What Once Was (Band=Her's)
+INSERT INTO Song_Contribution VALUES (17, 38, 'Songwriter');-- What Once Was (Songwriter=Audun Laading)
+INSERT INTO Song_Contribution VALUES (17, 39, 'Songwriter');-- What Once Was (Songwriter=Stephen Fitzpatrick)
+INSERT INTO Song_Contribution VALUES (17, 40, 'Producer');  -- What Once Was (Producer=Saam Jafarzadeh)
 
-INSERT INTO Song_Contribution VALUES (23, 12, 'Band');      -- Cariño – The Marías
-INSERT INTO Song_Contribution VALUES (24, 12, 'Band');      -- Hush – The Marías
+INSERT INTO Song_Contribution VALUES (18, 9, 'Band');       -- Low Beam (Band=Her's)
+INSERT INTO Song_Contribution VALUES (18, 38, 'Songwriter');-- Low Beam (Songwriter=Audun Laading)
+INSERT INTO Song_Contribution VALUES (18, 39, 'Songwriter');-- Low Beam (Songwriter=Stephen Fitzpatrick)
+INSERT INTO Song_Contribution VALUES (18, 40, 'Producer');  -- Low Beam (Producer=Saam Jafarzadeh)
 
-INSERT INTO Song_Contribution VALUES (25, 13, 'Band');      -- Creep (Radiohead)
-INSERT INTO Song_Contribution VALUES (26, 13, 'Band');      -- Karma Police (Radiohead)
+INSERT INTO Song_Contribution VALUES (19, 10, 'Band');      -- Kids (Band=MGMT)
+INSERT INTO Song_Contribution VALUES (19, 41, 'Songwriter');-- Kids (Songwriter=Ben Goldwasser)
+INSERT INTO Song_Contribution VALUES (19, 42, 'Songwriter');-- Kids (Songwriter=Andrew VanWyngarden)
+INSERT INTO Song_Contribution VALUES (19, 10, 'Producer');  -- Kids (Producer=MGMT)
+INSERT INTO Song_Contribution VALUES (19, 43, 'Producer');  -- Kids (Producer=Dave Fridmann)
 
-INSERT INTO Song_Contribution VALUES (27, 14, 'Band');      -- All The Small Things – Blink-182
-INSERT INTO Song_Contribution VALUES (28, 14, 'Band');      -- I Miss You – Blink-182
+INSERT INTO Song_Contribution VALUES (20, 10, 'Band');      -- Electric Feel (Band=MGMT)
+INSERT INTO Song_Contribution VALUES (20, 41, 'Songwriter');-- Electric Feel (Songwriter=Ben Goldwasser)
+INSERT INTO Song_Contribution VALUES (20, 42, 'Songwriter');-- Electric Feel (Songwriter=Andrew VanWyngarden)
+INSERT INTO Song_Contribution VALUES (20, 43, 'Producer');  -- Electric Feel (Producer=Dave Fridmann)
 
-INSERT INTO Song_Contribution VALUES (29, 15, 'Artist');    -- Glimpse of Us – Joji
-INSERT INTO Song_Contribution VALUES (30, 15, 'Artist');    -- Slow Dancing in the Dark – Joji
+INSERT INTO Song_Contribution VALUES (21, 11, 'Band');      -- Change (In The House of Flies) – Band=Deftones
+INSERT INTO Song_Contribution VALUES (21, 44, 'Songwriter');-- Change (In The House of Flies) – Songwriter=Frank Delgado
+INSERT INTO Song_Contribution VALUES (21, 45, 'Songwriter');-- Change (In The House of Flies) – Songwriter=Abe Cunningham
+INSERT INTO Song_Contribution VALUES (21, 46, 'Songwriter');-- Change (In The House of Flies) – Songwriter=Chi Cheng
+INSERT INTO Song_Contribution VALUES (21, 47, 'Songwriter');-- Change (In The House of Flies) – Songwriter=Stephen Carpenter
+INSERT INTO Song_Contribution VALUES (21, 48, 'Songwriter');-- Change (In The House of Flies) – Songwriter=Chino Moreno
+INSERT INTO Song_Contribution VALUES (21, 49, 'Producer');  -- Change (In The House of Flies) – Producer=Terry Date
+INSERT INTO Song_Contribution VALUES (21, 11, 'Producer');  -- Change (In The House of Flies) – Producer=Deftones
+
+INSERT INTO Song_Contribution VALUES (22, 11, 'Band');      -- Sextape – Band=Deftones
+INSERT INTO Song_Contribution VALUES (22, 50, 'Songwriter');-- Sextape – Songwriter=Sergio Vega
+INSERT INTO Song_Contribution VALUES (22, 45, 'Songwriter');-- Sextape – Songwriter=Abe Cunningham
+INSERT INTO Song_Contribution VALUES (22, 48, 'Songwriter');-- Sextape – Songwriter=Chino Moreno
+INSERT INTO Song_Contribution VALUES (22, 47, 'Songwriter');-- Sextape – Songwriter=Stephen Carpenter
+INSERT INTO Song_Contribution VALUES (22, 44, 'Songwriter');-- Sextape - Songwriter=Frank Delgado
+INSERT INTO Song_Contribution VALUES (22, 51, 'Producer');  -- Sextape - Producer=Nick Raskulinecz 
+
+INSERT INTO Song_Contribution VALUES (23, 12, 'Band');      -- Cariño – Band=The Marías
+INSERT INTO Song_Contribution VALUES (23, 52, 'Songwriter');-- Cariño – Songwriter=María Zardoya
+INSERT INTO Song_Contribution VALUES (23, 53, 'Songwriter');-- Cariño – Songwriter=Josh Conway
+INSERT INTO Song_Contribution VALUES (23, 52, 'Producer');  -- Cariño – Producer=María Zardoya
+INSERT INTO Song_Contribution VALUES (23, 53, 'Producer');  -- Cariño – Producer=Josh Conway
+
+INSERT INTO Song_Contribution VALUES (24, 12, 'Band');      -- Hush – Band=The Marías
+INSERT INTO Song_Contribution VALUES (24, 52, 'Songwriter');-- Hush – Songwriter=María Zardoya
+INSERT INTO Song_Contribution VALUES (24, 53, 'Songwriter');-- Hush – Songwriter=Josh Conway
+INSERT INTO Song_Contribution VALUES (24, 53, 'Producer');  -- Hush – Producer=Josh Conway
+
+INSERT INTO Song_Contribution VALUES (25, 13, 'Band');      -- Creep (Band=Radiohead)
+INSERT INTO Song_Contribution VALUES (25, 54, 'Songwriter');-- Creep (Songwriter=Thom Yorke)
+INSERT INTO Song_Contribution VALUES (25, 55, 'Songwriter');-- Creep (Songwriter=Jonny Greenwood)
+INSERT INTO Song_Contribution VALUES (25, 56, 'Songwriter');-- Creep (Songwriter=Ed O'Brien)
+INSERT INTO Song_Contribution VALUES (25, 57, 'Songwriter');-- Creep (Songwriter=Colin Greenwood)
+INSERT INTO Song_Contribution VALUES (25, 58, 'Songwriter');-- Creep (Songwriter=Philip Selway)
+INSERT INTO Song_Contribution VALUES (25, 59, 'Songwriter');-- Creep (Songwriter=Albert Hammond)
+INSERT INTO Song_Contribution VALUES (25, 60, 'Songwriter');-- Creep (Songwriter=Mike Hazlewood)
+INSERT INTO Song_Contribution VALUES (25, 61, 'Producer');  -- Creep (Producer=Chris Hufford)
+
+INSERT INTO Song_Contribution VALUES (26, 13, 'Band');      -- Karma Police (Band=Radiohead)
+INSERT INTO Song_Contribution VALUES (26, 56, 'Songwriter');-- Karma Police (Songwriter=Ed O'Brien)
+INSERT INTO Song_Contribution VALUES (26, 57, 'Songwriter');-- Karma Police (Songwriter=Colin Greenwood)
+INSERT INTO Song_Contribution VALUES (26, 55, 'Songwriter');-- Karma Police (Songwriter=Jonny Greenwood)
+INSERT INTO Song_Contribution VALUES (26, 54, 'Songwriter');-- Karma Police (Songwriter=Thom Yorke)
+INSERT INTO Song_Contribution VALUES (26, 58, 'Songwriter');-- Karma Police (Songwriter=Philip Selway)
+INSERT INTO Song_Contribution VALUES (26, 62, 'Producer');  -- Karma Police (Producer=Nigel Godrich)
+INSERT INTO Song_Contribution VALUES (26, 13, 'Producer');  -- Karma Police (Producer=Radiohead)
+
+INSERT INTO Song_Contribution VALUES (27, 14, 'Band');      -- All The Small Things – Band=Blink-182
+INSERT INTO Song_Contribution VALUES (27, 63, 'Songwriter');-- All The Small Things – Songwriter=Travis Barker
+INSERT INTO Song_Contribution VALUES (27, 64, 'Songwriter');-- All The Small Things – Songwriter=Tom DeLonge
+INSERT INTO Song_Contribution VALUES (27, 65, 'Songwriter');-- All The Small Things – Songwriter=Mark Hoppus
+INSERT INTO Song_Contribution VALUES (27, 66, 'Producer');  -- All The Small Things – Producer=Jerry Finn
+
+INSERT INTO Song_Contribution VALUES (28, 14, 'Band');      -- I Miss You – Band=Blink-182
+INSERT INTO Song_Contribution VALUES (28, 63, 'Songwriter');-- I Miss You – Songwriter=Travis Barker
+INSERT INTO Song_Contribution VALUES (28, 65, 'Songwriter');-- I Miss You – Songwriter=Mark Hoppus
+INSERT INTO Song_Contribution VALUES (28, 64, 'Songwriter');-- I Miss You – Songwriter=Tom DeLonge
+INSERT INTO Song_Contribution VALUES (28, 66, 'Producer');  -- I Miss You – Producer=Jerry Finn
+
+INSERT INTO Song_Contribution VALUES (29, 15, 'Artist');    -- Glimpse of Us – Artist=Joji
+INSERT INTO Song_Contribution VALUES (29, 67, 'Songwriter');-- Glimpse of Us – Songwriter=Riley McDonough
+INSERT INTO Song_Contribution VALUES (29, 68, 'Songwriter');-- Glimpse of Us – Songwriter=Connor McDonough
+INSERT INTO Song_Contribution VALUES (29, 69, 'Songwriter');-- Glimpse of Us – Songwriter=Idarose
+INSERT INTO Song_Contribution VALUES (29, 70, 'Songwriter');-- Glimpse of Us – Songwriter=Joel Castillo
+INSERT INTO Song_Contribution VALUES (29, 68, 'Producer');  -- Glimpse of Us – Producer=Connor McDonough
+
+INSERT INTO Song_Contribution VALUES (30, 15, 'Artist');    -- Slow Dancing in the Dark – Artist=Joji
+INSERT INTO Song_Contribution VALUES (30, 15, 'Songwriter');-- Slow Dancing in the Dark – Songwriter=Joji
+INSERT INTO Song_Contribution VALUES (30, 71, 'Songwriter');-- Slow Dancing in the Dark – Songwriter=Patrick Wimberly
+INSERT INTO Song_Contribution VALUES (30, 15, 'Producer');  -- Slow Dancing in the Dark – Producer=Joji
+INSERT INTO Song_Contribution VALUES (30, 71, 'Producer');  -- Slow Dancing in the Dark – Producer=Patrick Wimberly

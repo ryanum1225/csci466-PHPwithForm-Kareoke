@@ -1,10 +1,7 @@
 <?php
     include('Shared/header.php');
+    session_start();
     $pdo = require 'connect.php';
-
-    ini_set('display_errors', '1');
-    ini_set('display_startup_errors', '1');
-    error_reporting(E_ALL);
 
 
     // Set of prepared statements for later.
@@ -106,7 +103,7 @@
             // If there were errors, then make sure to send them back to sign-up2 along with the original song-code.
             if (isset($_POST['song-code']))
             {
-                // header('Location: https://students.cs.niu.edu/~z1933561/Kareoke-Site/sign-up2.php?error-message=' . $error_message . '&song-code=' . $_POST['song-code']);
+                //header("Location: https://students.cs.niu.edu/~z1933561/Kareoke-Site/sign-up2.php?error-message=$error_message&song-code=$_POST['song-code']");
             }
 
         }
@@ -128,12 +125,12 @@ if ($display_successful_commit == true)
     <nav class="navbar navbar-default">
         <div class="container-fluid">
             <div class="navbar-header">
-                <a class="navbar-brand" href="index.php">Kareoke Website</a>
+                <a class="navbar-brand" href="index.php">Karaoke Website</a>
             </div>
             <ul class="nav navbar-nav">
                 <li><a href="index.php">Home</a></li>
                 <li><a href="sign-up1.php">Sign Up</a></li>
-                <li><a href="dj-zone.php">DJ Zone</a></li>
+                <li><a href="dj-zone.php?prior_order_by=<?php echo $_SESSION['prior-sort'];  ?>">DJ Zone</a></li>
             </ul>
         </div>
     </nav>

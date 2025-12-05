@@ -8,7 +8,8 @@ include('Shared/header.php');
 
 $pdo = require 'connect.php';
 
-$view_check = $pdo->exec("CREATE OR REPLACE VIEW Song_With_Artist AS SELECT s.Song_ID, s.Title AS Title, c.Name AS Artist_Name, s.Year AS Year, s.Genre AS Genre FROM Song AS s JOIN Song_Contribution AS sc ON (s.Song_ID = sc.Song_ID) JOIN Contributor AS c ON (sc.Contributor_ID = c.Contributor_ID) WHERE sc.Role IN ('Artist', 'Band');");
+session_start();
+
 
 /* MAIN QUEUE */
 $main = $pdo->prepare("
@@ -18,7 +19,7 @@ $main = $pdo->prepare("
         s.Title AS SongTitle,
         c.Name AS ArtistName,
         sv.Label,
-        sf.File_ID
+        sf.File_Path
     FROM Sign_Up_List sul
     LEFT JOIN Queue q ON (sul.Queue_ID = q.Queue_ID)
     LEFT JOIN User u ON (sul.User_ID = u.User_ID)
@@ -30,27 +31,6 @@ $main = $pdo->prepare("
     WHERE q.Queue_Type = 'Regular'
       AND sc.Role IN ('Artist', 'Band')
     ORDER BY sul.Timestamp DESC;
-");
-
-$main_first = $pdo->prepare("
-    SELECT
-        sul.Entry_ID AS EntryID,
-        u.Name AS UserName,
-        s.Title AS SongTitle,
-        c.Name AS ArtistName,
-        sv.Label,
-        sf.File_ID
-    FROM Sign_Up_List sul
-    JOIN Queue q ON (sul.Queue_ID = q.Queue_ID)
-    JOIN User u ON (sul.User_ID = u.User_ID)
-    JOIN Song_Version sv ON (sul.Version_ID = sv.Version_ID)
-    JOIN Song_File sf ON (sv.File_ID = sf.File_ID)
-    JOIN Song s ON (sv.Song_ID = s.Song_ID)
-    JOIN Song_Contribution sc ON (s.Song_ID = sc.Song_ID)
-    JOIN Contributor c ON (sc.Contributor_ID = c.Contributor_ID)
-    WHERE q.Queue_Type = 'Regular'
-      AND sc.Role IN ('Artist', 'Band')
-    ORDER BY sul.Timestamp ASC;
 ");
 
 $main->execute();
@@ -67,7 +47,7 @@ if ($_GET['prior_order_by'] === 'amount-paid')
         s.Title AS SongTitle,
         c.Name AS ArtistName,
         sv.Label,
-        sf.File_ID,
+        sf.File_Path,
         sul.Amount_Paid
     FROM Sign_Up_List sul
     LEFT JOIN Queue q ON (sul.Queue_ID = q.Queue_ID)
@@ -87,6 +67,8 @@ if ($_GET['prior_order_by'] === 'amount-paid')
 
     $timestamp_button_classes = 'btn btn-primary';
     $timestamp_button_aria = false;
+
+    $_SESSION['prior-sort'] = 'amount-paid';
 }
 
 else
@@ -98,7 +80,7 @@ else
         s.Title AS SongTitle,
         c.Name AS ArtistName,
         sv.Label,
-        sf.File_ID,
+        sf.File_Path,
         sul.Amount_Paid
     FROM Sign_Up_List sul
     LEFT JOIN Queue q ON (sul.Queue_ID = q.Queue_ID)
@@ -118,11 +100,40 @@ else
 
     $timestamp_button_classes = 'btn btn-primary active';
     $timestamp_button_aria = true;
+
+    $_SESSION['prior-sort'] = 'timestamp';
 }
 
 $priority->execute();
-$priorityQueue = $priority->fetchAll(PDO::FETCH_ASSOC);
+$priorityQueue = $priority->fetchAll(PDO::FETCH_BOTH);
 
+/* POP TOP SONG HANDLING */
+if ($_SERVER['REQUEST_METHOD'] == "POST")
+{
+    if (isset($_POST['type-queue'])) 
+    {
+
+        $delete_state = $pdo->prepare("
+            DELETE FROM Sign_Up_List
+                WHERE Entry_ID = ?;
+        ");
+
+
+        if ($_POST['type-queue'] == "regular")
+        {
+            $entry_to_pop = $mainQueue[0]['EntryID'];
+        }
+
+        elseif ($_POST['type-queue'] == "paid")
+        {
+            $entry_to_pop = $priorityQueue[0]['EntryID'];
+        }
+
+        $delete_state->execute(array($entry_to_pop));
+
+        header('Location: https://students.cs.niu.edu/~z1933561/Kareoke-Site/dj-zone.php');
+    }
+}
 
 ?>
 
@@ -134,98 +145,112 @@ $priorityQueue = $priority->fetchAll(PDO::FETCH_ASSOC);
     <nav class="navbar navbar-default">
         <div class="container-fluid">
             <div class="navbar-header">
-                <a class="navbar-brand" href="#">Kareoke Website</a>
+                <a class="navbar-brand" href="#">Karaoke Website</a>
             </div>
             <ul class="nav navbar-nav">
                 <li><a href="index.php">Home</a></li>
                 <li><a href="sign-up1.php">Sign Up</a></li>
-                <li class="active"><a href="dj-zone.php">DJ Zone</a></li>
+                <li class="active"><a href="dj-zone.php?prior_order_by=<?php echo $_SESSION['prior-sort'];  ?>">DJ Zone</a></li>
             </ul>
         </div>
     </nav>
 
     <div class="container">
+        <div class="row">
+            <div class="col-sm-6">
+                <h2>Main Queue</h2>
 
-        <h2>Main Queue</h2>
-        <?php
-        if (empty($mainQueue)) {
-            echo '<div class="alert alert-danger" role="alert">No entries in main queue.</div><br>';
-        } else {
+                <br>
+                <br>
+                <br>
 
-            echo '<div class="container border">';
+                <?php
+                if (empty($mainQueue)) {
+                    echo '<div class="alert alert-danger" role="alert">No entries in main queue.</div><br>';
+                } else {
 
-            foreach ($mainQueue as $row) {
+                    foreach ($mainQueue as $row) {
 
-                echo '<div class="row border">';
+                        echo '<div class="p-card">';
 
-                echo $row['UserName'] . " — " .
-                     $row['SongTitle'] . " — " .
-                     $row['ArtistName'] . " — " .
-                     $row['Label'] . " — " . 
-                     $row['File_ID'] . "</div><br>";
+                            echo '<div class="p-card-body">';
 
-            }
+                            echo $row['UserName'] . " — " .
+                                 $row['SongTitle'] . " — " .
+                                 $row['ArtistName'] . " — " .
+                                 $row['Label'] . " — " . 
+                                 $row['File_Path'] . "</div></div><br>";
 
-            echo '</div>';
+                    }
 
-        }
-        ?>
+                
 
-        <hr>
+                }
+                ?>
 
-        <h2>Priority Queue</h2>
+            </div>
 
-        <div class="btn-group" role="group">
-            <a href="?prior_order_by=timestamp"><button class="<?php echo $timestamp_button_classes ?>" role="button" aria-pressed="<?php echo $timestamp_button_aria ?>">Sort by Time Order</button></a>
-            <a href="?prior_order_by=amount-paid"><button class="<?php echo $amount_paid_button_classes ?>" role="button" aria-pressed="<?php echo $amount_paid_button_aria ?>">Sort by Amount Paid</button></a>
+        
+
+
+            <div class="col-sm-6">
+
+                <h2>Priority Queue</h2>
+
+                <div class="btn-group" role="group">
+                    <a href="?prior_order_by=timestamp"><button class="<?php echo $timestamp_button_classes ?>" role="button" aria-pressed="<?php echo $timestamp_button_aria ?>">Sort by Time Order</button></a>
+                    <a href="?prior_order_by=amount-paid"><button class="<?php echo $amount_paid_button_classes ?>" role="button" aria-pressed="<?php echo $amount_paid_button_aria ?>">Sort by Amount Paid</button></a>
+                </div>
+
+                <br>
+                <br>
+
+                <?php
+                    if (empty($priorityQueue)) {
+                        echo '<div class="alert alert-danger" role="alert">No entries in priority queue.</div><br>';
+                    } else {
+            
+                        
+
+                        foreach ($priorityQueue as $row) {
+
+                            echo '<div class="p-card">';
+
+                            echo '<div class="p-card-body">';
+
+                            echo $row['UserName'] . " — " .
+                                 $row['SongTitle'] . " — " .
+                                 $row['ArtistName'] . " — " .
+                                 $row['Label'] . " — " . 
+                                 $row['File_Path'] . " — $" .
+                                 $row['Amount_Paid'] . "</div></div><br>";
+
+                        }
+
+                        
+
+                    }            
+        
+                ?>
+            
+            </div>
         </div>
 
         <br>
         <br>
 
-        <?php
-            if (empty($priorityQueue)) {
-                echo '<div class="alert alert-danger" role="alert">No entries in priority queue.</div><br>';
-            } else {
-            
-                echo '<div class="container border">';
+        <div class="border translate-middle">
+            <h2>Pop top entry</h2>
+            <form method="POST" action="https://students.cs.niu.edu/~z1933561/Kareoke-Site/dj-zone.php?prior_order_by=<?php echo $_SESSION['prior-sort'];  ?>">
+                <label for="reg-queue">Regular Queue</label>
+                <input type="radio" id="reg-queue" name="type-queue" value="regular">
 
-                foreach ($priorityQueue as $row) {
+                <label for="paid-queue">Paid Queue</label>
+                <input type="radio" id="paid-queue" name="type-queue" value="paid">
 
-                    echo '<div class="p-card">';
-
-                    echo '<div class="p-card-body">';
-
-                    echo $row['UserName'] . " — " .
-                         $row['SongTitle'] . " — " .
-                         $row['ArtistName'] . " — " .
-                         $row['Label'] . " — " . 
-                         $row['File_ID'] . "</div></div><br>";
-
-                }
-
-                echo '</div>';
-
-            }            
-        
-
-        /*
-        if (empty($priorityQueue)) {
-            echo "No entries in priority queue.<br>";
-        } else {
-
-            foreach ($priorityQueue as $row) {
-                echo $row['UserName'] . " — " .
-                     $row['SongTitle'] . " — " .
-                     $row['ArtistName'] . " — " .
-                     $row['Label'] . " — " . 
-                     $row['File_ID'] . " — " . 
-                     $row['Amount_Paid'] . "<br>";
-            }
-        }
-        */
-        ?>
-
+                <button type="submit" class="btn btn-primary">Submit</button>
+            </form>
+        </div>
     </div>
 
 </body>
